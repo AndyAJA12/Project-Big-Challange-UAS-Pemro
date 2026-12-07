@@ -3,7 +3,6 @@
 
 #include "wordlist.h"
 
-// Prototipe fungsi pengurutan (A3)
 void urutkan_semua(DaftarAbjad wl[]);
 
 #endif

@@ -5,26 +5,24 @@
 #include "wordlist.h"
 #include "sorting.h"
 
-// Prototipe fungsi modul A1 (Parser & Cleaner)
+// Prototipe modul A1 (Parser & Cleaner - Nabila)
 int proses_file(const char *nama_file, DaftarAbjad wl[]);
 
-// Prototipe fungsi modul A2 (Binwrite, Binread, Display)
+// Prototipe modul A2 (Binwrite, Binread, Display - Siti)
 int simpan_binari(DaftarAbjad wl[]);
-int baca_binari(void);
-void tampil_n_kata(void);
-void cari_kata(void);
+int baca_binari(DaftarAbjad wl[]);
+void tampil_n_kata(DaftarAbjad wl[]);
+void cari_kata(DaftarAbjad wl[]);
 
-// Array penampung data kata (static agar dialokasikan di BSS segment)
 static DaftarAbjad daftar_kata[JUMLAH_ABJAD];
 static int sudah_disimpan = 0;
 
-// Validasi berkas biner sebelum menu 2 & 3 dijalankan
 static void pastikan_binari_tersedia(void) {
     if (!sudah_disimpan) {
         printf("\n[Sistem] Data belum disimpan ke binari. Menyimpan ke %s...\n", NAMA_FILE_BIN);
         if (simpan_binari(daftar_kata)) {
             sudah_disimpan = 1;
-            baca_binari();
+            baca_binari(daftar_kata);
             printf("[Sistem] Data berhasil disimpan dan dimuat dari binari.\n");
         } else {
             printf("[Peringatan] Gagal menyimpan ke berkas biner!\n");
@@ -77,7 +75,7 @@ int main(void) {
             case 1:
                 if (simpan_binari(daftar_kata)) {
                     sudah_disimpan = 1;
-                    baca_binari();
+                    baca_binari(daftar_kata);
                     printf("\nSukses: Data berhasil disimpan ke %s!\n", NAMA_FILE_BIN);
                 } else {
                     printf("\nError: Gagal menyimpan ke file binari.\n");
@@ -86,12 +84,12 @@ int main(void) {
 
             case 2:
                 pastikan_binari_tersedia();
-                tampil_n_kata();
+                tampil_n_kata(daftar_kata);
                 break;
 
             case 3:
                 pastikan_binari_tersedia();
-                cari_kata();
+                cari_kata(daftar_kata);
                 break;
 
             case 4:
