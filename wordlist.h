@@ -2,7 +2,7 @@
 #define WORDLIST_H
 
 #define JUMLAH_ABJAD 26
-#define MAX_KATA_PER_ABJAD 5000
+#define MAX_KATA_PER_ABJAD 10000
 #define MAX_PANJANG_KATA 50
 #define NAMA_FILE_BIN "hasil10.bin"
 
