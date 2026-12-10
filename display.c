@@ -33,6 +33,8 @@ static void urutkan_kata(Kata daftar[], int jumlah)
     }
 }
 
+static Kata sementara[MAX_KATA_PER_ABJAD];
+
 void tampil_n_kata(DaftarAbjad wl[])
 {
     int n, i, j;
@@ -51,7 +53,6 @@ void tampil_n_kata(DaftarAbjad wl[])
 
     for (i = 0; i < JUMLAH_ABJAD; i++)
     {
-        Kata sementara[MAX_KATA_PER_ABJAD];
         int jumlah = wl[i].jumlah;
         int tampil;
 
