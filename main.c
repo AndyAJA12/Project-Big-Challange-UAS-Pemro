@@ -47,7 +47,7 @@ int main(void) {
     }
 
     printf("\nSedang memproses file '%s'...\n", nama_file);
-    if (!proses_file(nama_file, daftar_kata)) {
+    if (proses_file(nama_file, daftar_kata) != 0) {
         printf("Error: File '%s' tidak ditemukan atau gagal diproses!\n", nama_file);
         return 1;
     }
