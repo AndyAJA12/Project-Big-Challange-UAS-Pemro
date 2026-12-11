@@ -1,4 +1,4 @@
-PROJECT BIG CHALLENGE – KELOMPOK 10
+**PROJECT BIG CHALLENGE – KELOMPOK 10**
 
 Deskripsi Program
 Program ini merupakan aplikasi pengolah teks berbasis bahasa C yang digunakan untuk membaca file teks, membersihkan data, menghitung frekuensi kata, mengelompokkan kata berdasarkan abjad, serta mengurutkan dan mencari kata.
